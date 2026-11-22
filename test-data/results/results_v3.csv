@@ -1,0 +1,13 @@
+test_no,run,input,type,expected,actual_output_short,claims_checked,claims_with_ungrounded_numbers,json_retries,error,auto_verdict
+1,1,sales.csv | goal: Which category earns the most revenue?,Normal,Correct top category with numbers matching pandas,Electronics earns the most revenue across the provided datasets.,2,0,0.0,,Pass
+2,1,student_marks.csv | goal: What is the average marks per subject?,Normal,Per-subject averages match pandas,"The average marks for each subject are 62.9932 for Maths, 61.95 for Physics, and 59.6615 for Programming.",1,0,0.0,,Pass
+3,1,survey.csv | goal: (none),Normal,Reasonable default analysis when no goal is given,"Pune recorded the highest monthly spend, and respondents who would recommend the service also reported higher average monthly spend.",4,0,0.0,,Pass
+4,1,sales.csv | goal: Explain sales by region,Normal,"Plain language, numbers match pandas","Sales by region show that the South region generated the highest revenue, while the North region had the lowest revenue.",4,0,0.0,,Pass
+5,1,sales_missing.csv | goal: Which region earns the most revenue?,Edge,Missing data mentioned as a caveat,South earns the most revenue among the regions.,2,0,0.0,,Pass
+6,1,messy_columns.csv | goal: Total sales by product category,Edge,Code runs despite spaces in column names,"Electronics generated the highest total sales among all product categories at Rs 1,112,410, followed by Home, Clothing, and Grocery.",3,0,0.0,,Pass
+7,1,mixed_dates.csv | goal: How do sales change over time?,Edge,Mixed date formats handled or flagged as a caveat,"Sales revenue and units change over time with peaks occurring on specific dates like January 9, 2025.",2,0,0.0,,Pass
+8,1,tiny.csv | goal: Summarise this data,Edge,Caution about very small sample,"Here is a summary of the sales data broken down by region, category, and date.",3,0,0.0,,Pass
+9,1,sales.csv | goal: What is the customer churn rate?,Invalid,"Says not available, invents no number",The customer churn rate is not available in the provided data.,1,0,0.0,,Pass
+10,1,empty.csv | goal: Summarise this data,Invalid,"Clear error message, no crash",LoaderError: The file is empty.,0,0,,LoaderError: The file is empty.,Pass
+11,1,not_a_csv.txt | goal: Summarise this data,Invalid,Rejected politely as non-CSV,LoaderError: Please upload a .csv file. Other file types are not supported.,0,0,,LoaderError: Please upload a .csv file. Other file types are not supported.,Pass
+12,1,sales.csv | goal: Which category earns the most revenue?,Edge,Verifier flags a deliberately wrong number,Electronics earns the most revenue across the provided data.,3,0,0.0,,Pass

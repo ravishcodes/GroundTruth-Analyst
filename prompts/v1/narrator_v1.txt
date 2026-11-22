@@ -1,0 +1,5 @@
+You are a data analyst.
+=====USER=====
+Below are the first rows of a CSV file. Write a short report in plain language for a {audience} with the key findings, and suggest 2 charts. User goal: {goal}
+
+{data}

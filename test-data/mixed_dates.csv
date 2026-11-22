@@ -1,0 +1,41 @@
+date,region,category,units,revenue
+2025-01-01,North,Grocery,18,1442
+02/01/2025,West,Home,23,11560
+03 Jan 2025,East,Electronics,22,19903
+01-04-25,South,Grocery,4,503
+2025-01-05,South,Home,24,12147
+06/01/2025,West,Home,16,8156
+07 Jan 2025,North,Clothing,10,3608
+01-08-25,East,Electronics,15,13522
+2025-01-09,North,Electronics,29,26178
+10/01/2025,North,Grocery,25,2199
+11 Jan 2025,East,Clothing,25,8758
+01-12-25,West,Electronics,14,12775
+2025-01-13,East,Electronics,23,20836
+14/01/2025,West,Clothing,12,4256
+15 Jan 2025,East,Electronics,20,18155
+01-16-25,West,Grocery,19,1687
+2025-01-17,East,Home,8,4008
+18/01/2025,North,Home,8,4021
+19 Jan 2025,West,Clothing,2,833
+01-20-25,South,Home,5,2699
+2025-01-21,East,Clothing,13,4554
+22/01/2025,South,Home,14,7133
+23 Jan 2025,North,Electronics,5,4527
+01-24-25,West,Clothing,13,4680
+2025-01-25,West,Electronics,18,16324
+26/01/2025,East,Clothing,7,2468
+27 Jan 2025,South,Electronics,10,9136
+01-28-25,West,Electronics,11,10079
+2025-01-29,East,Electronics,15,13672
+30/01/2025,South,Clothing,11,3855
+31 Jan 2025,South,Electronics,22,19849
+02-01-25,North,Grocery,10,848
+2025-02-02,North,Clothing,13,4640
+03/02/2025,East,Electronics,12,10828
+04 Feb 2025,West,Clothing,6,2270
+02-05-25,North,Electronics,20,18155
+2025-02-06,West,Grocery,7,721
+07/02/2025,West,Clothing,9,3189
+08 Feb 2025,South,Home,23,11502
+02-09-25,East,Electronics,28,25382

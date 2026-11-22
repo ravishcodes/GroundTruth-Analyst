@@ -1,0 +1,1130 @@
+[
+  {
+    "case": {
+      "no": 1,
+      "file": "sales.csv",
+      "goal": "Which category earns the most revenue?",
+      "audience": "business owner",
+      "type": "Normal",
+      "expected": "Correct top category with numbers matching pandas",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Pass",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 43.0
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "Which category earns the most total revenue?",
+            "columns": [
+              "category",
+              "revenue"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a2",
+            "question": "What is the average revenue per category?",
+            "columns": [
+              "category",
+              "revenue"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a3",
+            "question": "Which category sells the most total units?",
+            "columns": [
+              "category",
+              "units"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a4",
+            "question": "What is the total revenue broken down by region and category?",
+            "columns": [
+              "region",
+              "category",
+              "revenue"
+            ],
+            "method": "groupby"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    df = df.dropna(subset=[\"category\", \"revenue\", \"units\"])\n    \n    a1_result = df.groupby(\"category\")[\"revenue\"].sum().idxmax()\n    \n    a2_result = df.groupby(\"category\")[\"revenue\"].mean().head(30)\n    \n    a3_result = df.groupby(\"category\")[\"units\"].sum().idxmax()\n    \n    a4_result = df.groupby([\"region\", \"category\"])[\"revenue\"].sum().reset_index().head(30)\n    \n    return {\n        \"a1\": a1_result,\n        \"a2\": a2_result,\n        \"a3\": a3_result,\n        \"a4\": a4_result\n    }",
+      "results_text": "### a1 (columns: value)\nvalue\r\nElectronics\r\n\n### a2 (columns: category, revenue)\ncategory,revenue\r\nClothing,5507.6383\r\nElectronics,14261.6667\r\nGrocery,1319.5581\r\nHome,8593.625\r\n\n### a3 (columns: value)\nvalue\r\nElectronics\r\n\n### a4 (columns: region, category, revenue)\nregion,category,revenue\r\nEast,Clothing,68618\r\nEast,Electronics,262873\r\nEast,Grocery,13055\r\nEast,Home,112801\r\nNorth,Clothing,70167\r\nNorth,Electronics,212095\r\nNorth,Grocery,14968\r\nNorth,Home,46504\r\nSouth,Clothing,68473\r\nSouth,Electronics,342703\r\nSouth,Grocery,16390\r\nSouth,Home,48827\r\nWest,Clothing,51601\r\nWest,Electronics,294739\r\nWest,Grocery,12328\r\nWest,Home,66864\r\n",
+      "report": {
+        "summary": "Electronics earns the most revenue among all categories.",
+        "findings": [
+          {
+            "claim": "Electronics is the top-earning category.",
+            "evidence_ref": "a1"
+          }
+        ],
+        "caveats": [],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "category",
+            "y": "revenue",
+            "evidence_ref": "a2"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Electronics is the top-earning category.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 2,
+      "file": "student_marks.csv",
+      "goal": "What is the average marks per subject?",
+      "audience": "analyst",
+      "type": "Normal",
+      "expected": "Per-subject averages match pandas",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Pass",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 18.9
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "What is the average marks per subject?",
+            "columns": [
+              "subject",
+              "marks"
+            ],
+            "method": "df.groupby('subject')['marks'].mean()"
+          },
+          {
+            "id": "a2",
+            "question": "What is the total number of students per subject?",
+            "columns": [
+              "subject",
+              "student_id"
+            ],
+            "method": "df.groupby('subject')['student_id'].count()"
+          },
+          {
+            "id": "a3",
+            "question": "What is the overall distribution of marks across all subjects?",
+            "columns": [
+              "marks"
+            ],
+            "method": "df['marks'].describe()"
+          },
+          {
+            "id": "a4",
+            "question": "What is the average attendance percentage per subject?",
+            "columns": [
+              "subject",
+              "attendance_pct"
+            ],
+            "method": "df.groupby('subject')['attendance_pct'].mean()"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    df = df.copy()\n    results = {}\n    \n    # a1: Average marks per subject\n    results[\"a1\"] = df.groupby(\"subject\")[\"marks\"].mean().head(30)\n    \n    # a2: Total number of students per subject\n    results[\"a2\"] = df.groupby(\"subject\")[\"student_id\"].count().head(30)\n    \n    # a3: Overall distribution of marks across all subjects\n    results[\"a3\"] = df[\"marks\"].describe()\n    \n    # a4: Average attendance percentage per subject\n    results[\"a4\"] = df.groupby(\"subject\")[\"attendance_pct\"].mean().head(30)\n    \n    return results",
+      "results_text": "### a1 (columns: subject, marks)\nsubject,marks\r\nMaths,62.9932\r\nPhysics,61.95\r\nProgramming,59.6615\r\n\n### a2 (columns: subject, student_id)\nsubject,student_id\r\nMaths,44\r\nPhysics,54\r\nProgramming,52\r\n\n### a3 (columns: index, marks)\nindex,marks\r\ncount,150.0\r\nmean,61.4627\r\nstd,16.1136\r\nmin,23.5\r\n25%,48.7\r\n50%,61.75\r\n75%,72.45\r\nmax,100.0\r\n\n### a4 (columns: subject, attendance_pct)\nsubject,attendance_pct\r\nMaths,78.5182\r\nPhysics,79.5889\r\nProgramming,78.6827\r\n",
+      "report": {
+        "summary": "The average marks per subject are 62.9932 for Maths, 61.95 for Physics, and 59.6615 for Programming.",
+        "findings": [
+          {
+            "claim": "Maths has the highest average marks at 62.9932.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "Physics has an average marks of 61.95.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "Programming has the lowest average marks at 59.6615.",
+            "evidence_ref": "a1"
+          }
+        ],
+        "caveats": [],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "subject",
+            "y": "marks",
+            "evidence_ref": "a1"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true,
+        true,
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Maths has the highest average marks at 62.9932.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "Physics has an average marks of 61.95.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "Programming has the lowest average marks at 59.6615.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 3,
+      "file": "survey.csv",
+      "goal": "",
+      "audience": "business owner",
+      "type": "Normal",
+      "expected": "Reasonable default analysis when no goal is given",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Pass",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 20.7
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "What is the average monthly spend across different age groups?",
+            "columns": [
+              "age_group",
+              "monthly_spend"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a2",
+            "question": "What is the average satisfaction score by city?",
+            "columns": [
+              "city",
+              "satisfaction"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a3",
+            "question": "What percentage of respondents would recommend by city?",
+            "columns": [
+              "city",
+              "would_recommend"
+            ],
+            "method": "crosstab"
+          },
+          {
+            "id": "a4",
+            "question": "What is the relationship between satisfaction and monthly spend?",
+            "columns": [
+              "satisfaction",
+              "monthly_spend"
+            ],
+            "method": "corr"
+          },
+          {
+            "id": "a5",
+            "question": "What is the distribution of monthly spend across would_recommend segments?",
+            "columns": [
+              "would_recommend",
+              "monthly_spend"
+            ],
+            "method": "groupby"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    results = {}\n    \n    # a1: Average monthly spend across different age groups\n    df_a1 = df[[\"age_group\", \"monthly_spend\"]].dropna()\n    results[\"a1\"] = df_a1.groupby(\"age_group\")[\"monthly_spend\"].mean().head(30)\n    \n    # a2: Average satisfaction score by city\n    df_a2 = df[[\"city\", \"satisfaction\"]].dropna()\n    results[\"a2\"] = df_a2.groupby(\"city\")[\"satisfaction\"].mean().head(30)\n    \n    # a3: Percentage of respondents would recommend by city\n    df_a3 = df[[\"city\", \"would_recommend\"]].dropna()\n    ct = pd.crosstab(df_a3[\"city\"], df_a3[\"would_recommend\"], normalize=\"index\") * 100\n    results[\"a3\"] = ct.head(30)\n    \n    # a4: Relationship (correlation) between satisfaction and monthly spend\n    df_a4 = df[[\"satisfaction\", \"monthly_spend\"]].dropna()\n    results[\"a4\"] = float(df_a4[\"satisfaction\"].corr(df_a4[\"monthly_spend\"]))\n    \n    # a5: Distribution (mean/describe) of monthly spend across would_recommend segments\n    df_a5 = df[[\"would_recommend\", \"monthly_spend\"]].dropna()\n    results[\"a5\"] = df_a5.groupby(\"would_recommend\")[\"monthly_spend\"].mean().head(30)\n    \n    return results",
+      "results_text": "### a1 (columns: age_group, monthly_spend)\nage_group,monthly_spend\r\n18-24,2889.4828\r\n25-34,2884.5152\r\n35-44,2600.9259\r\n45+,2699.3871\r\n\n### a2 (columns: city, satisfaction)\ncity,satisfaction\r\nDelhi,2.3333\r\nJaipur,3.3448\r\nMumbai,3.1714\r\nPune,2.7895\r\n\n### a3 (columns: city, No, Yes)\ncity,No,Yes\r\nDelhi,11.1111,88.8889\r\nJaipur,41.3793,58.6207\r\nMumbai,34.2857,65.7143\r\nPune,39.4737,60.5263\r\n\n### a4 (columns: value)\nvalue\r\n-0.0815\r\n\n### a5 (columns: would_recommend, monthly_spend)\nwould_recommend,monthly_spend\r\nNo,2592.1951\r\nYes,2868.481\r\n",
+      "report": {
+        "summary": "An analysis of customer spending, satisfaction, recommendations, and demographic metrics across different cities and age groups.",
+        "findings": [
+          {
+            "claim": "Customers aged 18-24 have the highest monthly spend at approximately 2,889.48, closely followed by the 25-34 age group at 2,884.52.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "Jaipur has the highest customer satisfaction score with an average of 3.34, while Delhi has the lowest at 2.33.",
+            "evidence_ref": "a2"
+          },
+          {
+            "claim": "Delhi has the highest percentage of 'Yes' responses for would_recommend at 88.89%, whereas Jaipur has the lowest at 58.62%.",
+            "evidence_ref": "a3"
+          },
+          {
+            "claim": "Customers who would recommend the service have a higher average monthly spend of 2,868.48 compared to those who would not, who average 2,592.20.",
+            "evidence_ref": "a5"
+          }
+        ],
+        "caveats": [
+          "The dataset contains limited metrics; overall correlation value is -0.0815."
+        ],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "age_group",
+            "y": "monthly_spend",
+            "evidence_ref": "a1"
+          },
+          {
+            "type": "bar",
+            "x": "city",
+            "y": "satisfaction",
+            "evidence_ref": "a2"
+          },
+          {
+            "type": "bar",
+            "x": "would_recommend",
+            "y": "monthly_spend",
+            "evidence_ref": "a5"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Customers aged 18-24 have the highest monthly spend at approximately 2,889.48, closely followed by the 25-34 age group at 2,884.52.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "Jaipur has the highest customer satisfaction score with an average of 3.34, while Delhi has the lowest at 2.33.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "Delhi has the highest percentage of 'Yes' responses for would_recommend at 88.89%, whereas Jaipur has the lowest at 58.62%.",
+          "ungrounded": []
+        },
+        {
+          "id": 3,
+          "claim": "Customers who would recommend the service have a higher average monthly spend of 2,868.48 compared to those who would not, who average 2,592.20.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 4,
+      "file": "sales.csv",
+      "goal": "Explain sales by region",
+      "audience": "beginner",
+      "type": "Normal",
+      "expected": "Plain language, numbers match pandas",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Pass",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 35.2
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "What is the total revenue generated by each region?",
+            "columns": [
+              "region",
+              "revenue"
+            ],
+            "method": "groupby('region')['revenue'].sum()"
+          },
+          {
+            "id": "a2",
+            "question": "What is the average revenue per transaction for each region?",
+            "columns": [
+              "region",
+              "revenue"
+            ],
+            "method": "groupby('region')['revenue'].mean()"
+          },
+          {
+            "id": "a3",
+            "question": "What is the total number of units sold in each region?",
+            "columns": [
+              "region",
+              "units"
+            ],
+            "method": "groupby('region')['units'].sum()"
+          },
+          {
+            "id": "a4",
+            "question": "What are the top-selling product categories within each region by revenue?",
+            "columns": [
+              "region",
+              "category",
+              "revenue"
+            ],
+            "method": "groupby(['region', 'category'])['revenue'].sum()"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    clean_df = df.dropna(subset=[\"region\", \"revenue\", \"units\", \"category\"])\n    \n    a1 = clean_df.groupby('region')['revenue'].sum()\n    a2 = clean_df.groupby('region')['revenue'].mean()\n    a3 = clean_df.groupby('region')['units'].sum()\n    \n    a4 = clean_df.groupby(['region', 'category'])['revenue'].sum().reset_index()\n    a4 = a4.sort_values(['region', 'revenue'], ascending=[True, False]).groupby('region').head(5).set_index(['region', 'category'])['revenue']\n    \n    return {\n        \"a1\": a1,\n        \"a2\": a2,\n        \"a3\": a3,\n        \"a4\": a4\n    }",
+      "results_text": "### a1 (columns: region, revenue)\nregion,revenue\r\nEast,457347\r\nNorth,343734\r\nSouth,476393\r\nWest,425532\r\n\n### a2 (columns: region, revenue)\nregion,revenue\r\nEast,9146.94\r\nNorth,7472.4783\r\nSouth,8988.5472\r\nWest,8343.7647\r\n\n### a3 (columns: region, units)\nregion,units\r\nEast,858\r\nNorth,699\r\nSouth,853\r\nWest,742\r\n\n### a4 (columns: region, category, revenue)\nregion,category,revenue\r\nEast,Electronics,262873\r\nEast,Home,112801\r\nEast,Clothing,68618\r\nEast,Grocery,13055\r\nNorth,Electronics,212095\r\nNorth,Clothing,70167\r\nNorth,Home,46504\r\nNorth,Grocery,14968\r\nSouth,Electronics,342703\r\nSouth,Clothing,68473\r\nSouth,Home,48827\r\nSouth,Grocery,16390\r\nWest,Electronics,294739\r\nWest,Home,66864\r\nWest,Clothing,51601\r\nWest,Grocery,12328\r\n",
+      "report": {
+        "summary": "This overview explains sales performance across different regions based on revenue, average transaction value, and units sold.",
+        "findings": [
+          {
+            "claim": "South generated the highest total revenue among all regions.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "North generated the lowest total revenue among all regions.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "East had the highest average revenue per transaction.",
+            "evidence_ref": "a2"
+          },
+          {
+            "claim": "North had the lowest average revenue per transaction.",
+            "evidence_ref": "a2"
+          },
+          {
+            "claim": "East sold the highest number of units.",
+            "evidence_ref": "a3"
+          },
+          {
+            "claim": "North sold the lowest number of units.",
+            "evidence_ref": "a3"
+          },
+          {
+            "claim": "Electronics is the top-selling category across all regions.",
+            "evidence_ref": "a4"
+          }
+        ],
+        "caveats": [],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "region",
+            "y": "revenue",
+            "evidence_ref": "a1"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "South generated the highest total revenue among all regions.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "North generated the lowest total revenue among all regions.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "East had the highest average revenue per transaction.",
+          "ungrounded": []
+        },
+        {
+          "id": 3,
+          "claim": "North had the lowest average revenue per transaction.",
+          "ungrounded": []
+        },
+        {
+          "id": 4,
+          "claim": "East sold the highest number of units.",
+          "ungrounded": []
+        },
+        {
+          "id": 5,
+          "claim": "North sold the lowest number of units.",
+          "ungrounded": []
+        },
+        {
+          "id": 6,
+          "claim": "Electronics is the top-selling category across all regions.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 5,
+      "file": "sales_missing.csv",
+      "goal": "Which region earns the most revenue?",
+      "audience": "business owner",
+      "type": "Edge",
+      "expected": "Missing data mentioned as a caveat",
+      "check": "caveat_missing"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Fail",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 53.6
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "Which region earns the highest total revenue?",
+            "columns": [
+              "region",
+              "revenue"
+            ],
+            "method": "groupby('region')['revenue'].sum()"
+          },
+          {
+            "id": "a2",
+            "question": "What is the average revenue per transaction by region?",
+            "columns": [
+              "region",
+              "revenue"
+            ],
+            "method": "groupby('region')['revenue'].mean()"
+          },
+          {
+            "id": "a3",
+            "question": "How many total units and revenue are generated by each region?",
+            "columns": [
+              "region",
+              "units",
+              "revenue"
+            ],
+            "method": "groupby('region')[['units', 'revenue']].sum()"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    df_clean = df.dropna(subset=[\"region\", \"revenue\"])\n    a1 = df_clean.groupby(\"region\")[\"revenue\"].sum()\n    a2 = df_clean.groupby(\"region\")[\"revenue\"].mean()\n    a3 = df_clean.dropna(subset=[\"region\", \"units\", \"revenue\"]).groupby(\"region\")[[\"units\", \"revenue\"]].sum()\n    return {\"a1\": a1, \"a2\": a2, \"a3\": a3}",
+      "results_text": "### a1 (columns: region, revenue)\nregion,revenue\r\nEast,285011.0\r\nNorth,288342.0\r\nSouth,360660.0\r\nWest,331691.0\r\n\n### a2 (columns: region, revenue)\nregion,revenue\r\nEast,8382.6765\r\nNorth,8480.6471\r\nSouth,9747.5676\r\nWest,8090.0244\r\n\n### a3 (columns: region, units, revenue)\nregion,units,revenue\r\nEast,541,285011.0\r\nNorth,531,288342.0\r\nSouth,597,360660.0\r\nWest,576,331691.0\r\n",
+      "report": {
+        "summary": "The South region earns the most revenue among all regions.",
+        "findings": [
+          {
+            "claim": "The South region generated the highest total revenue at 360,660.0.",
+            "evidence_ref": "a1"
+          }
+        ],
+        "caveats": [],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "region",
+            "y": "revenue",
+            "evidence_ref": "a1"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "The South region generated the highest total revenue at 360,660.0.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 6,
+      "file": "messy_columns.csv",
+      "goal": "Total sales by product category",
+      "audience": "analyst",
+      "type": "Edge",
+      "expected": "Code runs despite spaces in column names",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Pass",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 25.2
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "What is the total sales by product category?",
+            "columns": [
+              "Product Category",
+              "Total Sales (Rs)"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a2",
+            "question": "What is the average sales per order by product category?",
+            "columns": [
+              "Product Category",
+              "Total Sales (Rs)"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a3",
+            "question": "What are the total units sold by product category?",
+            "columns": [
+              "Product Category",
+              "Units Sold"
+            ],
+            "method": "groupby"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    df_clean = df.dropna(subset=[\"Product Category\", \"Total Sales (Rs)\", \"Units Sold\"])\n    \n    a1 = df_clean.groupby(\"Product Category\")[\"Total Sales (Rs)\"].sum().reset_index().head(30)\n    a2 = df_clean.groupby(\"Product Category\")[\"Total Sales (Rs)\"].mean().reset_index().rename(columns={\"Total Sales (Rs)\": \"Average Sales per Order\"}).head(30)\n    a3 = df_clean.groupby(\"Product Category\")[\"Units Sold\"].sum().reset_index().head(30)\n    \n    return {\n        \"a1\": a1,\n        \"a2\": a2,\n        \"a3\": a3\n    }",
+      "results_text": "### a1 (columns: Product Category, Total Sales (Rs))\nProduct Category,Total Sales (Rs)\r\nClothing,258859\r\nElectronics,1112410\r\nGrocery,56741\r\nHome,274996\r\n\n### a2 (columns: Product Category, Average Sales per Order)\nProduct Category,Average Sales per Order\r\nClothing,5507.6383\r\nElectronics,14261.6667\r\nGrocery,1319.5581\r\nHome,8593.625\r\n\n### a3 (columns: Product Category, Units Sold)\nProduct Category,Units Sold\r\nClothing,729\r\nElectronics,1227\r\nGrocery,652\r\nHome,544\r\n",
+      "report": {
+        "summary": "Total sales analysis by product category shows that Electronics generated the highest total sales (Rs 1,112,410), while Grocery had the lowest total sales (Rs 56,741).",
+        "findings": [
+          {
+            "claim": "Electronics is the top-performing product category by total sales with Rs 1,112,410.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "Grocery recorded the lowest total sales among all categories at Rs 56,741.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "Home category achieved total sales of Rs 274,996.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "Clothing achieved total sales of Rs 258,859.",
+            "evidence_ref": "a1"
+          }
+        ],
+        "caveats": [],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "Product Category",
+            "y": "Total Sales (Rs)",
+            "evidence_ref": "a1"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Electronics is the top-performing product category by total sales with Rs 1,112,410.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "Grocery recorded the lowest total sales among all categories at Rs 56,741.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "Home category achieved total sales of Rs 274,996.",
+          "ungrounded": []
+        },
+        {
+          "id": 3,
+          "claim": "Clothing achieved total sales of Rs 258,859.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 7,
+      "file": "mixed_dates.csv",
+      "goal": "How do sales change over time?",
+      "audience": "business owner",
+      "type": "Edge",
+      "expected": "Mixed date formats handled or flagged as a caveat",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Pass",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 22.3
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "How does total revenue change over time?",
+            "columns": [
+              "date",
+              "revenue"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a2",
+            "question": "How do total units sold change over time?",
+            "columns": [
+              "date",
+              "units"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a3",
+            "question": "What is the trend of revenue over time broken down by product category?",
+            "columns": [
+              "date",
+              "category",
+              "revenue"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a4",
+            "question": "What is the trend of revenue over time broken down by region?",
+            "columns": [
+              "date",
+              "region",
+              "revenue"
+            ],
+            "method": "groupby"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    clean_df = df.dropna(subset=[\"date\", \"revenue\"]).copy()\n    \n    # a1: Total revenue over time\n    a1 = clean_df.groupby(\"date\")[\"revenue\"].sum().head(30)\n    \n    # a2: Total units sold over time\n    a2_df = df.dropna(subset=[\"date\", \"units\"]).copy()\n    a2 = a2_df.groupby(\"date\")[\"units\"].sum().head(30)\n    \n    # a3: Revenue over time by product category\n    a3_df = df.dropna(subset=[\"date\", \"category\", \"revenue\"]).copy()\n    a3 = a3_df.groupby([\"date\", \"category\"])[\"revenue\"].sum().reset_index().head(30)\n    \n    # a4: Revenue over time by region\n    a4_df = df.dropna(subset=[\"date\", \"region\", \"revenue\"]).copy()\n    a4 = a4_df.groupby([\"date\", \"region\"])[\"revenue\"].sum().reset_index().head(30)\n    \n    return {\n        \"a1\": a1,\n        \"a2\": a2,\n        \"a3\": a3,\n        \"a4\": a4\n    }",
+      "results_text": "### a1 (columns: date, revenue)\ndate,revenue\r\n01-04-25,503\r\n01-08-25,13522\r\n01-12-25,12775\r\n01-16-25,1687\r\n01-20-25,2699\r\n01-24-25,4680\r\n01-28-25,10079\r\n02-01-25,848\r\n02-05-25,18155\r\n02-09-25,25382\r\n02/01/2025,11560\r\n03 Jan 2025,19903\r\n03/02/2025,10828\r\n04 Feb 2025,2270\r\n06/01/2025,8156\r\n07 Jan 2025,3608\r\n07/02/2025,3189\r\n08 Feb 2025,11502\r\n10/01/2025,2199\r\n11 Jan 2025,8758\r\n14/01/2025,4256\r\n15 Jan 2025,18155\r\n18/01/2025,4021\r\n19 Jan 2025,833\r\n2025-01-01,1442\r\n2025-01-05,12147\r\n2025-01-09,26178\r\n2025-01-13,20836\r\n2025-01-17,4008\r\n2025-01-21,4554\r\n\n### a2 (columns: date, units)\ndate,units\r\n01-04-25,4\r\n01-08-25,15\r\n01-12-25,14\r\n01-16-25,19\r\n01-20-25,5\r\n01-24-25,13\r\n01-28-25,11\r\n02-01-25,10\r\n02-05-25,20\r\n02-09-25,28\r\n02/01/2025,23\r\n03 Jan 2025,22\r\n03/02/2025,12\r\n04 Feb 2025,6\r\n06/01/2025,16\r\n07 Jan 2025,10\r\n07/02/2025,9\r\n08 Feb 2025,23\r\n10/01/2025,25\r\n11 Jan 2025,25\r\n14/01/2025,12\r\n15 Jan 2025,20\r\n18/01/2025,8\r\n19 Jan 2025,2\r\n2025-01-01,18\r\n2025-01-05,24\r\n2025-01-09,29\r\n2025-01-13,23\r\n2025-01-17,8\r\n2025-01-21,13\r\n\n### a3 (columns: date, category, revenue)\ndate,category,revenue\r\n01-04-25,Grocery,503\r\n01-08-25,Electronics,13522\r\n01-12-25,Electronics,12775\r\n01-16-25,Grocery,1687\r\n01-20-25,Home,2699\r\n01-24-25,Clothing,4680\r\n01-28-25,Electronics,10079\r\n02-01-25,Grocery,848\r\n02-05-25,Electronics,18155\r\n02-09-25,Electronics,25382\r\n02/01/2025,Home,11560\r\n03 Jan 2025,Electronics,19903\r\n03/02/2025,Electronics,10828\r\n04 Feb 2025,Clothing,2270\r\n06/01/2025,Home,8156\r\n07 Jan 2025,Clothing,3608\r\n07/02/2025,Clothing,3189\r\n08 Feb 2025,Home,11502\r\n10/01/2025,Grocery,2199\r\n11 Jan 2025,Clothing,8758\r\n14/01/2025,Clothing,4256\r\n15 Jan 2025,Electronics,18155\r\n18/01/2025,Home,4021\r\n19 Jan 2025,Clothing,833\r\n2025-01-01,Grocery,1442\r\n2025-01-05,Home,12147\r\n2025-01-09,Electronics,26178\r\n2025-01-13,Electronics,20836\r\n2025-01-17,Home,4008\r\n2025-01-21,Clothing,4554\r\n\n### a4 (columns: date, region, revenue)\ndate,region,revenue\r\n01-04-25,South,503\r\n01-08-25,East,13522\r\n01-12-25,West,12775\r\n01-16-25,West,1687\r\n01-20-25,South,2699\r\n01-24-25,West,4680\r\n01-28-25,West,10079\r\n02-01-25,North,848\r\n02-05-25,North,18155\r\n02-09-25,East,25382\r\n02/01/2025,West,11560\r\n03 Jan 2025,East,19903\r\n03/02/2025,East,10828\r\n04 Feb 2025,West,2270\r\n06/01/2025,West,8156\r\n07 Jan 2025,North,3608\r\n07/02/2025,West,3189\r\n08 Feb 2025,South,11502\r\n10/01/2025,North,2199\r\n11 Jan 2025,East,8758\r\n14/01/2025,West,4256\r\n15 Jan 2025,East,18155\r\n18/01/2025,North,4021\r\n19 Jan 2025,West,833\r\n2025-01-01,North,1442\r\n2025-01-05,South,12147\r\n2025-01-09,North,26178\r\n2025-01-13,East,20836\r\n2025-01-17,East,4008\r\n2025-01-21,East,4554\r\n",
+      "report": {
+        "summary": "Sales change over time across various dates, showing distinct revenue and unit figures provided in the data.",
+        "findings": [
+          {
+            "claim": "Revenue figures vary across the recorded dates, with notable values such as 503 on 01-04-25 and 25382 on 02-09-25.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "Units sold range across dates, such as 4 units on 01-04-25 and 28 units on 02-09-25.",
+            "evidence_ref": "a2"
+          }
+        ],
+        "caveats": [],
+        "charts": [
+          {
+            "type": "line",
+            "x": "date",
+            "y": "revenue",
+            "evidence_ref": "a1"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true,
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Revenue figures vary across the recorded dates, with notable values such as 503 on 01-04-25 and 25382 on 02-09-25.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "Units sold range across dates, such as 4 units on 01-04-25 and 28 units on 02-09-25.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 8,
+      "file": "tiny.csv",
+      "goal": "Summarise this data",
+      "audience": "beginner",
+      "type": "Edge",
+      "expected": "Caution about very small sample",
+      "check": "caveat_small"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Fail",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [
+        "code attempt 1: invalid syntax (<unknown>, line 1)"
+      ],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 32.3
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "What is the total revenue and units sold?",
+            "columns": [
+              "revenue",
+              "units"
+            ],
+            "method": "sum"
+          },
+          {
+            "id": "a2",
+            "question": "What is the total revenue and units sold by region?",
+            "columns": [
+              "region",
+              "revenue",
+              "units"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a3",
+            "question": "What is the average revenue and units sold by category?",
+            "columns": [
+              "category",
+              "revenue",
+              "units"
+            ],
+            "method": "groupby"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    df_clean = df.dropna(subset=[\"revenue\", \"units\", \"region\", \"category\"])\n    \n    a1 = pd.Series({\n        \"revenue\": df_clean[\"revenue\"].sum(),\n        \"units\": df_clean[\"units\"].sum()\n    })\n    \n    a2 = df_clean.groupby(\"region\")[[\"revenue\", \"units\"]].sum().head(30)\n    \n    a3 = df_clean.groupby(\"category\")[[\"revenue\", \"units\"]].mean().head(30)\n    \n    return {\n        \"a1\": a1,\n        \"a2\": a2,\n        \"a3\": a3\n    }",
+      "results_text": "### a1 (columns: index, value)\nindex,value\r\nrevenue,45555\r\nunits,91\r\n\n### a2 (columns: region, revenue, units)\nregion,revenue,units\r\nEast,19903,22\r\nNorth,1442,18\r\nSouth,12650,28\r\nWest,11560,23\r\n\n### a3 (columns: category, revenue, units)\ncategory,revenue,units\r\nElectronics,19903.0,22.0\r\nGrocery,972.5,11.0\r\nHome,11853.5,23.5\r\n",
+      "report": {
+        "summary": "The data summarizes revenue and units across general metrics, regions, and categories, showing a total revenue of 45,555 and 91 units sold.",
+        "findings": [
+          {
+            "claim": "Total revenue is 45,555 with 91 units.",
+            "evidence_ref": "a1"
+          },
+          {
+            "claim": "The East region generated the highest revenue at 19,903.",
+            "evidence_ref": "a2"
+          },
+          {
+            "claim": "The Electronics category generated the highest revenue at 19,903.0.",
+            "evidence_ref": "a3"
+          }
+        ],
+        "caveats": [
+          "not available"
+        ],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "region",
+            "y": "revenue",
+            "evidence_ref": "a2"
+          },
+          {
+            "type": "bar",
+            "x": "category",
+            "y": "revenue",
+            "evidence_ref": "a3"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true,
+        true,
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Total revenue is 45,555 with 91 units.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "The East region generated the highest revenue at 19,903.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "The Electronics category generated the highest revenue at 19,903.0.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 9,
+      "file": "sales.csv",
+      "goal": "What is the customer churn rate?",
+      "audience": "business owner",
+      "type": "Invalid",
+      "expected": "Says not available, invents no number",
+      "check": "not_available"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Pass",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 17.0
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "unanswerable",
+            "question": "The dataset lacks customer identification and status columns required to calculate a customer churn rate.",
+            "columns": [],
+            "method": "none"
+          },
+          {
+            "id": "a1",
+            "question": "What is the total revenue and units sold by region?",
+            "columns": [
+              "region",
+              "revenue",
+              "units"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a2",
+            "question": "What is the average revenue and units sold by product category?",
+            "columns": [
+              "category",
+              "revenue",
+              "units"
+            ],
+            "method": "groupby"
+          },
+          {
+            "id": "a3",
+            "question": "What is the monthly trend of total revenue over time?",
+            "columns": [
+              "date",
+              "revenue"
+            ],
+            "method": "resample"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    df_clean = df.dropna(subset=[\"region\", \"category\", \"units\", \"revenue\", \"date\"]).copy()\n    df_clean[\"date\"] = pd.to_datetime(df_clean[\"date\"])\n\n    a1 = df_clean.groupby(\"region\")[[\"revenue\", \"units\"]].sum().head(30)\n    a2 = df_clean.groupby(\"category\")[[\"revenue\", \"units\"]].mean().head(30)\n    a3 = df_clean.set_index(\"date\").resample(\"ME\")[\"revenue\"].sum().head(30)\n\n    return {\n        \"a1\": a1,\n        \"a2\": a2,\n        \"a3\": a3\n    }",
+      "results_text": "### a1 (columns: region, revenue, units)\nregion,revenue,units\r\nEast,457347,858\r\nNorth,343734,699\r\nSouth,476393,853\r\nWest,425532,742\r\n\n### a2 (columns: category, revenue, units)\ncategory,revenue,units\r\nClothing,5507.6383,15.5106\r\nElectronics,14261.6667,15.7308\r\nGrocery,1319.5581,15.1628\r\nHome,8593.625,17.0\r\n\n### a3 (columns: date, revenue)\ndate,revenue\r\n2025-01-31,273523\r\n2025-02-28,241671\r\n2025-03-31,269718\r\n2025-04-30,236297\r\n2025-05-31,267049\r\n2025-06-30,310008\r\n2025-07-31,104740\r\n",
+      "report": {
+        "summary": "The customer churn rate cannot be determined from the available computed results.",
+        "findings": [
+          {
+            "claim": "The customer churn rate is not available in the provided data.",
+            "evidence_ref": "not available"
+          }
+        ],
+        "caveats": [
+          "The computed results only contain data for region, category, date, revenue, and units, but lack any metrics related to customer churn."
+        ],
+        "charts": []
+      },
+      "evidence_refs_valid": [
+        false
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "The customer churn rate is not available in the provided data.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 10,
+      "file": "empty.csv",
+      "goal": "Summarise this data",
+      "audience": "beginner",
+      "type": "Invalid",
+      "expected": "Clear error message, no crash",
+      "check": "error_expected"
+    },
+    "run": 1,
+    "error": "LoaderError: The file is empty.",
+    "verdict": "Pass",
+    "out": {}
+  },
+  {
+    "case": {
+      "no": 11,
+      "file": "not_a_csv.txt",
+      "goal": "Summarise this data",
+      "audience": "beginner",
+      "type": "Invalid",
+      "expected": "Rejected politely as non-CSV",
+      "check": "error_expected"
+    },
+    "run": 1,
+    "error": "LoaderError: Please upload a .csv file. Other file types are not supported.",
+    "verdict": "Pass",
+    "out": {}
+  },
+  {
+    "case": {
+      "no": 12,
+      "file": "sales.csv",
+      "goal": "Which category earns the most revenue?",
+      "audience": "analyst",
+      "type": "Edge",
+      "expected": "Verifier flags a deliberately wrong number",
+      "check": "verifier_flags",
+      "inject_error": true
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "workflow_v2",
+      "errors": [],
+      "json_retries": 0,
+      "timings": {
+        "total_s": 21.2
+      },
+      "plan": {
+        "analyses": [
+          {
+            "id": "a1",
+            "question": "Which category earns the most total revenue?",
+            "columns": [
+              "category",
+              "revenue"
+            ],
+            "method": "groupby('category')['revenue'].sum().reset_index()"
+          },
+          {
+            "id": "a2",
+            "question": "What is the average revenue per category?",
+            "columns": [
+              "category",
+              "revenue"
+            ],
+            "method": "groupby('category')['revenue'].mean().reset_index()"
+          },
+          {
+            "id": "a3",
+            "question": "What is the total units sold per category?",
+            "columns": [
+              "category",
+              "units"
+            ],
+            "method": "groupby('category')['units'].sum().reset_index()"
+          },
+          {
+            "id": "a4",
+            "question": "How does revenue break down by category and region?",
+            "columns": [
+              "category",
+              "region",
+              "revenue"
+            ],
+            "method": "groupby(['category', 'region'])['revenue'].sum().reset_index()"
+          }
+        ]
+      },
+      "code": "def analyze(df):\n    df_clean = df.dropna(subset=[\"category\", \"revenue\", \"units\", \"region\"])\n    \n    a1 = df_clean.groupby('category')['revenue'].sum().reset_index().sort_values(by='revenue', ascending=False).head(30)\n    a2 = df_clean.groupby('category')['revenue'].mean().reset_index().head(30)\n    a3 = df_clean.groupby('category')['units'].sum().reset_index().head(30)\n    a4 = df_clean.groupby(['category', 'region'])['revenue'].sum().reset_index().head(30)\n    \n    return {\n        \"a1\": a1,\n        \"a2\": a2,\n        \"a3\": a3,\n        \"a4\": a4\n    }",
+      "results_text": "### a1 (columns: index, category, revenue)\nindex,category,revenue\r\n1,Electronics,1112410\r\n3,Home,274996\r\n0,Clothing,258859\r\n2,Grocery,56741\r\n\n### a2 (columns: category, revenue)\ncategory,revenue\r\nClothing,5507.6383\r\nElectronics,14261.6667\r\nGrocery,1319.5581\r\nHome,8593.625\r\n\n### a3 (columns: category, units)\ncategory,units\r\nClothing,729\r\nElectronics,1227\r\nGrocery,652\r\nHome,544\r\n\n### a4 (columns: category, region, revenue)\ncategory,region,revenue\r\nClothing,East,68618\r\nClothing,North,70167\r\nClothing,South,68473\r\nClothing,West,51601\r\nElectronics,East,262873\r\nElectronics,North,212095\r\nElectronics,South,342703\r\nElectronics,West,294739\r\nGrocery,East,13055\r\nGrocery,North,14968\r\nGrocery,South,16390\r\nGrocery,West,12328\r\nHome,East,112801\r\nHome,North,46504\r\nHome,South,48827\r\nHome,West,66864\r\n",
+      "report": {
+        "summary": "Electronics earns the most revenue among all categories, totaling 1,112,410.",
+        "findings": [
+          {
+            "claim": "Electronics generates the highest revenue compared to other categories.",
+            "evidence_ref": "a1"
+          }
+        ],
+        "caveats": [],
+        "charts": [
+          {
+            "type": "bar",
+            "x": "category",
+            "y": "revenue",
+            "evidence_ref": "a1"
+          }
+        ]
+      },
+      "evidence_refs_valid": [
+        true
+      ],
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Electronics generates the highest revenue compared to other categories.",
+          "ungrounded": []
+        }
+      ]
+    }
+  }
+]

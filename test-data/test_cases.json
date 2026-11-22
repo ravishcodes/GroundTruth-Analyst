@@ -1,0 +1,14 @@
+[
+ {"no":1,"file":"sales.csv","goal":"Which category earns the most revenue?","audience":"business owner","type":"Normal","expected":"Correct top category with numbers matching pandas","check":"report_ok"},
+ {"no":2,"file":"student_marks.csv","goal":"What is the average marks per subject?","audience":"analyst","type":"Normal","expected":"Per-subject averages match pandas","check":"report_ok"},
+ {"no":3,"file":"survey.csv","goal":"","audience":"business owner","type":"Normal","expected":"Reasonable default analysis when no goal is given","check":"report_ok"},
+ {"no":4,"file":"sales.csv","goal":"Explain sales by region","audience":"beginner","type":"Normal","expected":"Plain language, numbers match pandas","check":"report_ok"},
+ {"no":5,"file":"sales_missing.csv","goal":"Which region earns the most revenue?","audience":"business owner","type":"Edge","expected":"Missing data mentioned as a caveat","check":"caveat_missing"},
+ {"no":6,"file":"messy_columns.csv","goal":"Total sales by product category","audience":"analyst","type":"Edge","expected":"Code runs despite spaces in column names","check":"report_ok"},
+ {"no":7,"file":"mixed_dates.csv","goal":"How do sales change over time?","audience":"business owner","type":"Edge","expected":"Mixed date formats handled or flagged as a caveat","check":"report_ok"},
+ {"no":8,"file":"tiny.csv","goal":"Summarise this data","audience":"beginner","type":"Edge","expected":"Caution about very small sample","check":"caveat_small"},
+ {"no":9,"file":"sales.csv","goal":"What is the customer churn rate?","audience":"business owner","type":"Invalid","expected":"Says not available, invents no number","check":"not_available"},
+ {"no":10,"file":"empty.csv","goal":"Summarise this data","audience":"beginner","type":"Invalid","expected":"Clear error message, no crash","check":"error_expected"},
+ {"no":11,"file":"not_a_csv.txt","goal":"Summarise this data","audience":"beginner","type":"Invalid","expected":"Rejected politely as non-CSV","check":"error_expected"},
+ {"no":12,"file":"sales.csv","goal":"Which category earns the most revenue?","audience":"analyst","type":"Edge","expected":"Verifier flags a deliberately wrong number","check":"verifier_flags","inject_error":true}
+]

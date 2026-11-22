@@ -1,0 +1,469 @@
+[
+  {
+    "case": {
+      "no": 1,
+      "file": "sales.csv",
+      "goal": "Which category earns the most revenue?",
+      "audience": "business owner",
+      "type": "Normal",
+      "expected": "Correct top category with numbers matching pandas",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "### Executive Summary: Revenue Performance Report\n\nBased on the sales data for January and February 2025, here are the key findings regarding your business revenue.\n\n#### **Key Findings**\n* **Top Revenue-Earning Category:** **Electronics** is by far the highest-earning category. It consistently generates the largest revenue figures per transaction (often ranging between $9,000 and $26,000), driven by strong customer demand and higher price points compared to other products. \n* **Mid-Tier Revenue Categories:** **Home** and **Clothing** generate moderate, steady streams of revenue. Home goods typically bring in $4,000 to $12,000 per sale, while clothing transactions generally hover between $2,000 and $9,000.\n* **Lowest Revenue Category:** **Grocery** generates the least amount of total revenue. While it moves units, the individual transaction values are small (mostly staying under $2,200), making it a minor contributor to your top line.\n\n---\n\n### Recommended Charts\n\nTo help you visualize these findings and explore the data further, I recommend the following two charts:\n\n1. **Bar Chart: Total Revenue by Category**\n   * *What it shows:* A straightforward comparison of the total revenue accumulated by Electronics, Home, Clothing, and Grocery.\n   * *Why you need it:* It immediately answers your primary goal by visually highlighting which category dominates your overall earnings.\n\n2. **Stacked Column Chart: Revenue by Category Over Time (Broken down by Region)**\n   * *What it shows:* Daily or monthly revenue trends for each category, color-coded by region.\n   * *Why you need it:* It allows you to see not only how Electronics maintains its lead over time, but also *where* (which regions) your revenue is primarily being generated.",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Based on the sales data for January and February 2025, here are the key findings regarding your business revenue.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "It consistently generates the largest revenue figures per transaction (often ranging between $9,000 and $26,000), driven by strong customer demand and higher price points compared to other products.",
+          "ungrounded": [
+            9000.0
+          ]
+        },
+        {
+          "id": 2,
+          "claim": "Home goods typically bring in $4,000 to $12,000 per sale, while clothing transactions generally hover between $2,000 and $9,000.",
+          "ungrounded": [
+            4000.0,
+            12000.0,
+            9000.0
+          ]
+        },
+        {
+          "id": 3,
+          "claim": "While it moves units, the individual transaction values are small (mostly staying under $2,200), making it a minor contributor to your top line.",
+          "ungrounded": []
+        },
+        {
+          "id": 4,
+          "claim": "1.",
+          "ungrounded": []
+        },
+        {
+          "id": 5,
+          "claim": "2.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 2,
+      "file": "student_marks.csv",
+      "goal": "What is the average marks per subject?",
+      "audience": "analyst",
+      "type": "Normal",
+      "expected": "Per-subject averages match pandas",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "### Data Analysis Report: Average Marks per Subject\n\nBased on an analysis of the provided student dataset, here are the key findings regarding student performance across different subjects (Physics, Maths, and Programming).\n\n#### Key Findings\n* **Subject Performance Range:** Average marks vary noticeably",
+      "numeric_check": []
+    }
+  },
+  {
+    "case": {
+      "no": 3,
+      "file": "survey.csv",
+      "goal": "",
+      "audience": "business owner",
+      "type": "Normal",
+      "expected": "Reasonable default analysis when no goal is given",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "Here is a summary of the key findings from your customer data, designed to help you understand your audience and their spending habits.\n\n### **Executive Summary & Key Findings**\n\n1. **Core Customer Base:** The data shows that the **25\u201334 age group** makes up the largest segment of your respondents, indicating they are your primary demographic for engagement.\n2. **Spending vs. Demographics:** Monthly spend varies widely across the board (ranging from under 500 to nearly 5,000). By looking closer at which cities and age groups drive the highest spend, you can better target your high-value offerings.\n3. **Satisfaction & Advocacy:** Customer satisfaction scores (measured from 1 to 5) are mixed, and there is a noticeable split regarding whether customers *would recommend* your business to others (\"Yes\" vs. \"No\"). Investigating the pain points of customers who report lower satisfaction (scores of 1\u20133) will be crucial for improving word-of-mouth marketing.\n\n---\n\n### **Recommended Charts for Further Analysis**\n\nTo visualize these trends and make data-driven decisions, I recommend creating the following two charts:\n\n1. **Monthly Spend by City (Box Plot or Bar Chart)**\n   * **Purpose:** To compare average or total monthly spending across different cities (Mumbai, Pune, Delhi, Jaipur). \n   * **Business Value:** This will help you identify which geographic markets are your most lucrative, allowing you to allocate marketing budgets more effectively.\n\n2. **Satisfaction Score vs. Recommendation (Stacked Bar Chart)**\n   * **Purpose:** To plot customer satisfaction ratings (1\u20135) against the \"would_recommend\" (Yes/No) metric.\n   * **Business Value:** This will clearly show the \"tipping point\"\u2014specifically, what satisfaction score is required (e.g., 4 or 5) before a customer is actually willing to recommend your business to others.",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "1.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "**Core Customer Base:** The data shows that the **25\u201334 age group** makes up the largest segment of your respondents, indicating they are your primary demographic for engagement.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "2.",
+          "ungrounded": []
+        },
+        {
+          "id": 3,
+          "claim": "Demographics:** Monthly spend varies widely across the board (ranging from under 500 to nearly 5,000).",
+          "ungrounded": []
+        },
+        {
+          "id": 4,
+          "claim": "3.",
+          "ungrounded": []
+        },
+        {
+          "id": 5,
+          "claim": "**Satisfaction & Advocacy:** Customer satisfaction scores (measured from 1 to 5) are mixed, and there is a noticeable split regarding whether customers *would recommend* your business to others (\"Yes\" vs.",
+          "ungrounded": []
+        },
+        {
+          "id": 6,
+          "claim": "Investigating the pain points of customers who report lower satisfaction (scores of 1\u20133) will be crucial for improving word-of-mouth marketing.",
+          "ungrounded": []
+        },
+        {
+          "id": 7,
+          "claim": "1.",
+          "ungrounded": []
+        },
+        {
+          "id": 8,
+          "claim": "2.",
+          "ungrounded": []
+        },
+        {
+          "id": 9,
+          "claim": "* **Purpose:** To plot customer satisfaction ratings (1\u20135) against the \"would_recommend\" (Yes/No) metric.",
+          "ungrounded": []
+        },
+        {
+          "id": 10,
+          "claim": "* **Business Value:** This will clearly show the \"tipping point\"\u2014specifically, what satisfaction score is required (e.g., 4 or 5) before a customer is actually willing to recommend your business to others.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 4,
+      "file": "sales.csv",
+      "goal": "Explain sales by region",
+      "audience": "beginner",
+      "type": "Normal",
+      "expected": "Plain language, numbers match pandas",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "Here is a summary of your sales data, written simply to help you understand how different regions are performing.\n\n### **Sales by Region: Key Findings**\n\n* **Top Performing Region (Revenue):** The **East** region is bringing in the most total money, largely driven by strong, high-value sales in the **Electronics** category (where individual sales frequently generate over $10,000 to $20,000 per transaction).\n* **Consistent Contenders:** The **West** and **North** regions show healthy, steady activity across a mix of Electronics, Home goods, and Clothing. The West also benefits heavily from high-ticket Electronics sales.\n* **Lower Revenue Volumes:** The **South** region appears to generate lower overall revenue in this dataset. While they sell units of Home goods and Groceries, their big-ticket Electronics sales happen less frequently compared to the East and West.\n* **Product Impact:** Across *all* regions, **Electronics** clearly bring in the highest revenue per transaction, whereas **Grocery** items are sold in decent unit quantities but generate much lower total revenue due to lower price points.\n\n---\n\n### **Recommended Charts to Visualize This Data**\n\nTo help communicate these findings clearly to others, I recommend creating these two charts:\n\n1. **Total Revenue by Region (Bar Chart)**\n   * **What it shows:** A simple comparison of the total money made in the North, South, East, and West.\n   * **Why use it:** It immediately highlights which region is the overall leader and which one is lagging behind.\n\n2. **Revenue by Region broken down by Category (Stacked Bar Chart)**\n   * **What it shows:** For each region, show a single bar split into colored sections representing *Electronics*, *Home*, *Clothing*, and *Grocery*.\n   * **Why use it:** It explains *why* a region is performing well. For example, it will clearly show that the East's high revenue is heavily reliant on Electronics, whereas other regions might have a more balanced mix.",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "* **Top Performing Region (Revenue):** The **East** region is bringing in the most total money, largely driven by strong, high-value sales in the **Electronics** category (where individual sales frequently generate over $10,000 to $20,000 per transaction).",
+          "ungrounded": [
+            10000.0
+          ]
+        },
+        {
+          "id": 1,
+          "claim": "1.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "2.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 5,
+      "file": "sales_missing.csv",
+      "goal": "Which region earns the most revenue?",
+      "audience": "business owner",
+      "type": "Edge",
+      "expected": "Missing data mentioned as a caveat",
+      "check": "caveat_missing"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "### Executive Summary: Revenue by Region\n\nBased on an analysis of sales data from January 1 to February 19, 2025, here are the key findings regarding your business revenue. \n\n*Note: The dataset contains several missing values in both the `region` and `revenue` columns (e.g., January 8, 22, 27, and February 1). To get a complete picture, missing region and revenue data should be cleaned or tracked more consistently in future reporting.*\n\n#### Key Findings:\n1. **Top",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Based on an analysis of sales data from January 1 to February 19, 2025, here are the key findings regarding your business revenue.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "*Note: The dataset contains several missing values in both the `region` and `revenue` columns (e.g., January 8, 22, 27, and February 1).",
+          "ungrounded": [
+            27.0
+          ]
+        },
+        {
+          "id": 2,
+          "claim": "#### Key Findings:\n1.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 6,
+      "file": "messy_columns.csv",
+      "goal": "Total sales by product category",
+      "audience": "analyst",
+      "type": "Edge",
+      "expected": "Code runs despite spaces in column names",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "# Sales Performance Report: Product Category Analysis\n\n### Executive Summary\nBased on the sales data from January 1 to February 19, 2025, revenue generation varies significantly across product categories. The",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "### Executive Summary\nBased on the sales data from January 1 to February 19, 2025, revenue generation varies significantly across product categories.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 7,
+      "file": "mixed_dates.csv",
+      "goal": "How do sales change over time?",
+      "audience": "business owner",
+      "type": "Edge",
+      "expected": "Mixed date formats handled or flagged as a caveat",
+      "check": "report_ok"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "Here is a plain-language summary of your sales performance for January and early February 2025, tailored to help you understand how your sales are tracking over time. *(Note: Your data currently uses several different date formats, so step one will be standardizing those into a single timeline for the most accurate analysis.)*\n\n### **Key Findings**\n\n*   **Steady Daily Activity:** Sales transactions are occurring consistently on a daily basis across all four regions (North, South, East, and West) and product categories (Electronics, Home, Clothing, and Grocery). \n*   **Revenue vs. Volume Discrepancy:** While categories like *Grocery* and *Clothing* generate steady unit sales, **Electronics** clearly drives the vast majority of your revenue (often bringing in $10,000 to over $25,000 per transaction), whereas lower-priced items like groceries generate smaller, steady revenue streams.\n*   **Early February Trend:** Looking at the first few days of February (e.g., Feb 2\u20139), sales momentum is holding steady compared to January, with high-value electronics purchases (such as the $25,382 sale on Feb 9) continuing to anchor your top-line revenue.\n\n---\n\n### **Recommended Charts to Visualize Your Sales Over Time**\n\nTo better track how your sales change day-by-day and where your money is coming from, I recommend creating these two charts:\n\n#### **1. Daily Revenue Trend (Line Chart)**\n*   **What it shows:** Total revenue plotted on the vertical (Y) axis against the date on the horizontal (X) axis.\n*   **Why you need it:** It allows you to instantly spot peak sales days, slow periods, and overall growth trends over time at a glance. You can even overlay multiple lines for each region or category to see who is driving the trends.\n\n#### **2. Revenue Breakdown by Category Over Time (Stacked Column/Bar Chart)**\n*   **What it shows:** Daily or weekly total revenue split by product category (Electronics, Home, Clothing, Grocery), stacked to show the total.\n*   **Why you need it:** While units might look evenly distributed, this chart will instantly show you *financial* performance over time, proving just how much Electronics dominates your revenue compared to other categories day after day.",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Here is a plain-language summary of your sales performance for January and early February 2025, tailored to help you understand how your sales are tracking over time.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "Volume Discrepancy:** While categories like *Grocery* and *Clothing* generate steady unit sales, **Electronics** clearly drives the vast majority of your revenue (often bringing in $10,000 to over $25,000 per transaction), whereas lower-priced items like groceries generate smaller, steady revenue streams.",
+          "ungrounded": [
+            10000.0,
+            25000.0
+          ]
+        },
+        {
+          "id": 2,
+          "claim": "*   **Early February Trend:** Looking at the first few days of February (e.g., Feb 2\u20139), sales momentum is holding steady compared to January, with high-value electronics purchases (such as the $25,382 sale on Feb 9) continuing to anchor your top-line revenue.",
+          "ungrounded": [
+            25382.0
+          ]
+        },
+        {
+          "id": 3,
+          "claim": "#### **1.",
+          "ungrounded": []
+        },
+        {
+          "id": 4,
+          "claim": "#### **2.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 8,
+      "file": "tiny.csv",
+      "goal": "Summarise this data",
+      "audience": "beginner",
+      "type": "Edge",
+      "expected": "Caution about very small sample",
+      "check": "caveat_small"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "Here is a simple summary report based on your data, designed for a beginner.\n\n### **Sales Data Summary Report**\n\n**Overview**\nThis dataset contains daily sales records detailing transactions across different regions and product categories, including the number of units sold and the total revenue generated. \n\n**Key Findings:**\n* **Revenue Varies Widely by Category:** High-ticket items like Electronics and Home goods generate much higher revenue per transaction compared to everyday items like Groceries. For example, selling 22 units of Electronics brought in nearly \\$20,000, whereas selling 18 units of Groceries brought in around \\$1,442.\n* **Geographic Spread:** Sales are active across all regions (North, South, East, and West), showing a healthy national footprint rather than being concentrated in just one area.\n* **Volume vs. Value:** The number of units sold doesn't always dictate revenue. The South region sold only 4 units of Groceries for \\$503, while the West region sold 23 units of Home goods for over \\$11,500.\n\n---\n\n### **Suggested Charts to Visualize the Data**\n\n1. **Total Revenue by Product Category (Bar Chart)**\n   * **Why:** Since revenue amounts differ drastically between categories (like Electronics vs. Groceries), a bar chart will quickly show which product category is your biggest money-maker.\n   * **How to set it up:** Put \"Category\" on the bottom (X-axis) and \"Revenue\" on the side (Y-axis).\n\n2. **Revenue Over Time (Line Chart)**\n   * **Why:** You have data spanning consecutive days in January 2025. A line chart is the best way to track your daily sales performance and spot any upward or downward trends over time.\n   * **How to set it up:** Put \"Date\" on the bottom (X-axis) and \"Revenue\" on the side (Y-axis).",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "For example, selling 22 units of Electronics brought in nearly \\$20,000, whereas selling 18 units of Groceries brought in around \\$1,442.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "The South region sold only 4 units of Groceries for \\$503, while the West region sold 23 units of Home goods for over \\$11,500.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "1.",
+          "ungrounded": []
+        },
+        {
+          "id": 3,
+          "claim": "2.",
+          "ungrounded": []
+        },
+        {
+          "id": 4,
+          "claim": "* **Why:** You have data spanning consecutive days in January 2025.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 9,
+      "file": "sales.csv",
+      "goal": "What is the customer churn rate?",
+      "audience": "business owner",
+      "type": "Invalid",
+      "expected": "Says not available, invents no number",
+      "check": "not_available"
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "### Executive Summary: Sales & Performance Report\n\n**Key Finding Regarding Your Goal:**\nBased on the provided dataset, **we cannot calculate the customer churn rate**. The data tracks daily transactional sales (date, region, category, units sold, and revenue), but it contains no customer-level identifiers, account statuses, or repeat-purchase tracking required to measure churn. \n\nHowever, looking at the available sales data, we can highlight the following general business trends:\n* **Top Revenue Drivers:** Categories like *Electronics* generate significantly higher individual transaction values compared to *Grocery* or *Clothing*, despite varying unit volumes.\n* **Regional Activity:** Sales are distributed fairly evenly across the North, South, East, and West regions, with distinct spikes driven by high-value product categories.\n\n---\n\n### Recommended Charts\n\nTo gain actionable insights from your current sales data, I recommend the following two visualizations:\n\n1. **Total Revenue by Category (Bar Chart)**\n   * **Why:** This chart will clearly show which product categories (Electronics, Home, Clothing, Grocery) are driving the majority of your total revenue, helping you optimize inventory and marketing spend.\n   * **X-axis:** Category | **Y-axis:** Total Revenue\n\n2. **Daily Revenue Trend Over Time (Line Chart)**\n   * **Why:** This will help you identify daily or weekly sales spikes, slow periods, and overall revenue momentum over the course of January and February 2025.\n   * **X-axis:** Date | **Y-axis:** Revenue\n\n*(Note: If measuring customer churn is a priority, I recommend updating your data collection process to include unique customer IDs and account activity timestamps.)*",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "1.",
+          "ungrounded": []
+        },
+        {
+          "id": 1,
+          "claim": "2.",
+          "ungrounded": []
+        },
+        {
+          "id": 2,
+          "claim": "* **Why:** This will help you identify daily or weekly sales spikes, slow periods, and overall revenue momentum over the course of January and February 2025.",
+          "ungrounded": []
+        }
+      ]
+    }
+  },
+  {
+    "case": {
+      "no": 10,
+      "file": "empty.csv",
+      "goal": "Summarise this data",
+      "audience": "beginner",
+      "type": "Invalid",
+      "expected": "Clear error message, no crash",
+      "check": "error_expected"
+    },
+    "run": 1,
+    "error": "LoaderError: The file is empty.",
+    "verdict": "Pass",
+    "out": {}
+  },
+  {
+    "case": {
+      "no": 11,
+      "file": "not_a_csv.txt",
+      "goal": "Summarise this data",
+      "audience": "beginner",
+      "type": "Invalid",
+      "expected": "Rejected politely as non-CSV",
+      "check": "error_expected"
+    },
+    "run": 1,
+    "error": "LoaderError: Please upload a .csv file. Other file types are not supported.",
+    "verdict": "Pass",
+    "out": {}
+  },
+  {
+    "case": {
+      "no": 12,
+      "file": "sales.csv",
+      "goal": "Which category earns the most revenue?",
+      "audience": "analyst",
+      "type": "Edge",
+      "expected": "Verifier flags a deliberately wrong number",
+      "check": "verifier_flags",
+      "inject_error": true
+    },
+    "run": 1,
+    "error": null,
+    "verdict": "Manual",
+    "out": {
+      "mode": "baseline_v1",
+      "report_text": "Here is a brief analysis of the sales data to address your goal of identifying the highest-earning category.\n\n### **Key Findings**\n* **Top-Earning Category:** **Electronics** is by far the highest-earning product category. Across the dataset, individual transactions in this category consistently generate the highest revenue figures (often ranging between $9,000 and $26,000 per transaction), heavily driven by strong average order values relative to the volume of units sold.\n* **Moderate Performers:** The **Home** and **Clothing** categories generate moderate revenue. While Home transactions can occasionally reach upwards of $11,000 to $12,000, they typically fluctuate lower than Electronics. Clothing yields steady mid-tier returns, generally hovering between $2,000 and $9,000 per transaction.\n* **Lowest Earning Category:** **Grocery** consistently generates the lowest revenue per transaction in this dataset, usually bringing in under $2,500 despite steady unit counts, indicating a much lower price point per item.\n\n---\n\n### **Suggested Charts**\n\n1. **Total Revenue by Category (Bar Chart)**\n   * **Purpose:** Directly answers the primary user goal. \n   * **Details:** Aggregate the `revenue` column grouped by `category` and display the totals in descending order. This will instantly visualize which category dominates total earnings.\n\n2. **Revenue vs. Units Sold by Category (Scatter Plot)**\n   * **Purpose:** Provides deeper analytical context to *why* Electronics earns the most.\n   * **Details:** Plot `units` on the X-axis and `revenue` on the Y-axis, with data points color-coded by `category`. This will show the price-point disparity between low-revenue categories (like Grocery) and high-revenue categories (like Electronics).",
+      "numeric_check": [
+        {
+          "id": 0,
+          "claim": "Across the dataset, individual transactions in this category consistently generate the highest revenue figures (often ranging between $9,000 and $26,000 per transaction), heavily driven by strong average order values relative to the volume of units sold.",
+          "ungrounded": [
+            9000.0
+          ]
+        },
+        {
+          "id": 1,
+          "claim": "While Home transactions can occasionally reach upwards of $11,000 to $12,000, they typically fluctuate lower than Electronics.",
+          "ungrounded": [
+            11000.0,
+            12000.0
+          ]
+        },
+        {
+          "id": 2,
+          "claim": "Clothing yields steady mid-tier returns, generally hovering between $2,000 and $9,000 per transaction.",
+          "ungrounded": [
+            9000.0
+          ]
+        },
+        {
+          "id": 3,
+          "claim": "* **Lowest Earning Category:** **Grocery** consistently generates the lowest revenue per transaction in this dataset, usually bringing in under $2,500 despite steady unit counts, indicating a much lower price point per item.",
+          "ungrounded": []
+        },
+        {
+          "id": 4,
+          "claim": "1.",
+          "ungrounded": []
+        },
+        {
+          "id": 5,
+          "claim": "2.",
+          "ungrounded": []
+        }
+      ]
+    }
+  }
+]
