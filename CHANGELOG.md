@@ -1,11 +1,21 @@
-# Changelog (changes since Milestone 1)
+# Changelog
 
-## 2026-11-21
-- Built the Streamlit app (code/app.py) with upload, audience and goal inputs, report, verification and charts tabs.
-- Implemented the pipeline (code/pipeline.py): pandas profiling, P1 planner, P2 code generator, safe code execution, P3 narrator, P4 verifier.
-- Added rule-based number checker and AST-based safe executor (code/tools.py) with an offline self-test.
-- Added final prompts P1-P4 and prompt versions v1, v2, v3 under prompts/.
-- Generated made-up test datasets and 12 test cases under test-data/.
-- Added the test runner (code/run_tests.py) and diagram generator (code/make_diagrams.py).
+All notable changes to GroundTruth Analyst are documented here.
 
-<!-- Add one dated line for every real change you make after this (running tests, fixing bugs, deploying, recording the reel). -->
+## [1.0.0] - 2026-12-28
+
+### Added
+- Initial GroundTruth Analyst workflow.
+- Multi-stage prompt-engineering architecture.
+- CSV data profiling using Pandas.
+- Planner, code generator, narrator, and verifier stages.
+- Rule-based numerical claim verification.
+- Support for Gemini, OpenAI, and Anthropic.
+- Streamlit application interface.
+- Baseline, intermediate, and final evaluation modes.
+- Offline self-test functionality.
+
+### Documentation
+- Added project documentation.
+- Added setup and testing instructions.
+- Added contribution and security guidelines.
